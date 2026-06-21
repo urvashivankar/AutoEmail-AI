@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AutoEmail AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <a href="landing.html" class="brand" style="text-decoration: none; color: inherit;"><span class="brand-dot"></span>AutoEmail AI</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-menu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </button>
+    <ul id="nav-menu">
+        <li><a href="index.html" class="active">Dashboard</a></li>
+        <li><a href="inbox.html">Inbox</a></li>
+        <li><a href="queue.html">Approval Queue</a></li>
+        <li><a href="workflow.html">Agent Workflow</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>Dashboard</h1>
+            <div class="page-subtitle">AI Email Intelligence Platform</div>
+        </div>
+        <button class="btn btn-blue" onclick="window.location.href='workflow.html'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Process Emails
+        </button>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="label">Total Processed</div>
+            <div class="value" id="stat-total">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Pending Review</div>
+            <div class="value" id="stat-pending" style="color:var(--warning)">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Replied</div>
+            <div class="value" id="stat-replied" style="color:var(--success)">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">High Priority</div>
+            <div class="value" id="stat-high" style="color:var(--danger)">—</div>
+        </div>
+    </div>
+
+    <!-- Main Two-Column Layout -->
+    <div class="two-col">
+
+        <!-- LEFT: Activity Feed -->
+        <div>
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="section-header">
+                    <span class="section-title">Recent Agent Activity</span>
+                    <span class="section-label" id="activity-count">Live</span>
+                </div>
+                <div class="activity-feed" id="activity-feed">
+                    <div class="skeleton skeleton-card" style="height:56px"></div>
+                    <div class="skeleton skeleton-card" style="height:56px"></div>
+                    <div class="skeleton skeleton-card" style="height:56px"></div>
+                </div>
+            </div>
+
+            <!-- Sentiment Row -->
+            <div class="three-col">
+                <div class="stat-card" style="text-align:center">
+                    <div class="label">Positive</div>
+                    <div class="value" id="stat-positive" style="color:var(--success); font-size:1.5rem">—</div>
+                </div>
+                <div class="stat-card" style="text-align:center">
+                    <div class="label">Neutral</div>
+                    <div class="value" id="stat-neutral" style="font-size:1.5rem">—</div>
+                </div>
+                <div class="stat-card" style="text-align:center">
+                    <div class="label">Negative</div>
+                    <div class="value" id="stat-negative" style="color:var(--danger); font-size:1.5rem">—</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Health + Gmail -->
+        <div>
+            <!-- Gmail Status Widget -->
+            <div class="card" style="margin-bottom: 1rem;">
+                <div class="section-header" style="margin-bottom:0.75rem">
+                    <span class="section-title">Gmail Connection</span>
+                </div>
+                <div class="gmail-widget" id="gmail-widget">
+                    <div class="gmail-icon">✉️</div>
+                    <div class="gmail-info">
+                        <div class="name" id="gmail-name">Checking...</div>
+                        <div class="addr" id="gmail-status">Connecting to Gmail</div>
+                    </div>
+                    <div class="connection-dot" id="connection-dot" style="background: var(--warning)"></div>
+                </div>
+            </div>
+
+            <!-- Agent Health Monitor -->
+            <div class="card">
+                <div class="section-header">
+                    <span class="section-title">Agent Health Monitor</span>
+                </div>
+                <div id="agent-health">
+                    <div class="skeleton skeleton-card" style="height:36px; margin-bottom:4px"></div>
+                    <div class="skeleton skeleton-card" style="height:36px; margin-bottom:4px"></div>
+                    <div class="skeleton skeleton-card" style="height:36px"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js?v=20260621-5"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchStats();
+        fetchActivity();
+        fetchHealth();
+        fetchGmailStatus();
+        setInterval(fetchStats, 5000);
+        setInterval(fetchActivity, 5000);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox | AutoEmail AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <a href="landing.html" class="brand" style="text-decoration: none; color: inherit;"><span class="brand-dot"></span>AutoEmail AI</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-menu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </button>
+    <ul id="nav-menu">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="inbox.html" class="active">Inbox</a></li>
+        <li><a href="queue.html">Approval Queue</a></li>
+        <li><a href="workflow.html">Agent Workflow</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>Inbox</h1>
+            <div class="page-subtitle">All synced emails</div>
+        </div>
+    </div>
+
+    <!-- Summary Bar -->
+    <div class="summary-bar" id="inbox-summary"></div>
+
+    <!-- Email List -->
+    <div id="email-list">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination hidden" id="pagination-controls">
+        <button class="btn btn-outline btn-sm" id="prev-page" onclick="changePage(-1)">← Prev</button>
+        <span class="page-info" id="page-info">Page 1 of 1</span>
+        <button class="btn btn-sm" id="next-page" onclick="changePage(1)">Next →</button>
+    </div>
+</div>
+
+<script src="app.js?v=20260621-5"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchEmails();
+        setInterval(async () => {
+            try {
+                const r = await fetch(`${API_URL}/stats`);
+                const s = await r.json();
+                updateInboxSummary(s.total, s.unread, s.high_priority, s.pending, s.auto_replied);
+            } catch(e) {}
+        }, 5000);
+    });
+</script>
+</body>
+</html>

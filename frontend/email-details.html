@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Details | AutoEmail AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <a href="landing.html" class="brand" style="text-decoration: none; color: inherit;"><span class="brand-dot"></span>AutoEmail AI</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-menu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </button>
+    <ul id="nav-menu">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="inbox.html" class="active">Inbox</a></li>
+        <li><a href="queue.html">Approval Queue</a></li>
+        <li><a href="workflow.html">Agent Workflow</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <a href="javascript:history.back()" class="btn btn-outline btn-sm" style="margin-bottom:1.5rem; display:inline-flex">
+        ← Back
+    </a>
+
+    <div class="detail-grid">
+        <!-- Left: Email Content -->
+        <div>
+            <div class="panel">
+                <div style="margin-bottom:1rem">
+                    <h2 id="detail-subject" style="font-size:1.3rem; font-weight:700; letter-spacing:-0.3px">Loading...</h2>
+                    <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:6px">From: <strong id="detail-sender"></strong></div>
+                </div>
+                <div class="content-body" id="detail-content"></div>
+            </div>
+
+        </div>
+
+        <!-- Right: AI Panels -->
+        <div>
+            <!-- AI Analysis -->
+            <div class="panel">
+                <div class="panel-title">AI Classification</div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1rem">
+                    <span id="detail-intent" class="badge">—</span>
+                    <span id="detail-priority" class="badge">—</span>
+                    <span id="detail-sentiment" class="badge">—</span>
+                </div>
+
+                <div style="margin-bottom:1rem">
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-secondary); margin-bottom:4px">
+                        <span>AI Confidence</span>
+                        <strong id="confidence-pct">—</strong>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidence-fill" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="panel-title" style="margin-top:1rem">AI Reasoning</div>
+                <div class="ai-reasoning-box" id="detail-reasoning">Not available</div>
+            </div>
+
+            <!-- Suggested Reply -->
+            <div class="panel">
+                <div class="panel-title">Suggested Reply</div>
+                <div class="reply-preview" id="detail-reply" style="margin-bottom:1rem">No reply generated</div>
+                
+                <!-- Actions -->
+                <div class="actions" id="action-area" style="display:flex; gap:10px;">
+                    <button class="btn btn-success" onclick="updateEmailStatus('Approve')" style="flex:1;">
+                        Approve & Send
+                    </button>
+                    <button class="btn btn-danger btn-outline" onclick="updateEmailStatus('Reject')" style="flex:1;">
+                        Reject
+                    </button>
+                </div>
+            </div>
+
+            <!-- Processing Timeline -->
+            <div class="panel">
+                <div class="panel-title">Processing Timeline</div>
+                <div class="timeline" id="processing-timeline">
+                    <div class="timeline-step">
+                        <div class="timeline-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="timeline-label">Email Reader Agent</div>
+                            <div class="timeline-sub">Synced from Gmail</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="timeline-label">Intent Classifier</div>
+                            <div class="timeline-sub" id="tl-intent">—</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="timeline-label">Priority Analyzer</div>
+                            <div class="timeline-sub" id="tl-priority">—</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div>
+                            <div class="timeline-label">Reply Generator</div>
+                            <div class="timeline-sub">Draft created</div>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-icon" style="background: var(--warning)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <div>
+                            <div class="timeline-label">Human Approval</div>
+                            <div class="timeline-sub" id="tl-status">Awaiting decision</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js?v=20260621-4"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', fetchEmailDetails);
+</script>
+</body>
+</html>

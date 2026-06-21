@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Workflow | AutoEmail AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+    <a href="landing.html" class="brand" style="text-decoration: none; color: inherit;"><span class="brand-dot"></span>AutoEmail AI</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-menu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </button>
+    <ul id="nav-menu">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="inbox.html">Inbox</a></li>
+        <li><a href="queue.html">Approval Queue</a></li>
+        <li><a href="workflow.html" class="active">Agent Workflow</a></li>
+    </ul>
+    </nav>
+
+    <div class="container wf-container">
+        <div class="page-header">
+            <div>
+                <h1>Agent Pipeline</h1>
+                <div class="page-subtitle">Real-time processing overview</div>
+            </div>
+            <button class="btn wf-btn" id="process-btn" onclick="startWorkflow()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                Process Emails
+            </button>
+        </div>
+
+        <!-- Workflow Pipeline Horizontal -->
+        <div class="wf-pipeline">
+            <div class="step" id="step-1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Read Email</div>
+            </div>
+            <div class="line" id="line-1"></div>
+            <div class="step" id="step-2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Detect Intent</div>
+            </div>
+            <div class="line" id="line-2"></div>
+            <div class="step" id="step-3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Assign Priority</div>
+            </div>
+            <div class="line" id="line-3"></div>
+            <div class="step" id="step-4">
+                <div class="step-circle">4</div>
+                <div class="step-label">Generate Reply</div>
+            </div>
+            <div class="line" id="line-4"></div>
+            <div class="step" id="step-5">
+                <div class="step-circle">5</div>
+                <div class="step-label">Approval</div>
+            </div>
+            <div class="line" id="line-5"></div>
+            <div class="step" id="step-6">
+                <div class="step-circle">6</div>
+                <div class="step-label">Send Email</div>
+            </div>
+        </div>
+
+        <div class="wf-grid">
+            <!-- Agent Status Section -->
+            <div class="card wf-card">
+                <h3 class="wf-card-title">Agent Status</h3>
+                <div class="agent-status-list">
+                    <div class="agent-status-item">
+                        <span class="agent-name">Email Reader Agent</span>
+                        <span class="status-badge wf-waiting" id="agent-stat-1">Waiting</span>
+                    </div>
+                    <div class="agent-status-item">
+                        <span class="agent-name">Intent Agent</span>
+                        <span class="status-badge wf-waiting" id="agent-stat-2">Waiting</span>
+                    </div>
+                    <div class="agent-status-item">
+                        <span class="agent-name">Priority Agent</span>
+                        <span class="status-badge wf-waiting" id="agent-stat-3">Waiting</span>
+                    </div>
+                    <div class="agent-status-item">
+                        <span class="agent-name">Reply Agent</span>
+                        <span class="status-badge wf-waiting" id="agent-stat-4">Waiting</span>
+                    </div>
+                    <div class="agent-status-item">
+                        <span class="agent-name">Approval Agent</span>
+                        <span class="status-badge wf-waiting" id="agent-stat-5">Waiting</span>
+                    </div>
+                    <div class="agent-status-item">
+                        <span class="agent-name">Sender Agent</span>
+                        <span class="status-badge wf-waiting" id="agent-stat-6">Waiting</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Activity Feed -->
+            <div class="card wf-card">
+                <h3 class="wf-card-title">Live Activity Feed</h3>
+                <div class="activity-log" id="live-log">
+                    <div class="log-item empty">Click 'Process Emails' to start the pipeline.</div>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="wf-grid" style="margin-top: 2rem;">
+            <!-- Current Email Being Processed -->
+            <div class="card wf-card">
+                <h3 class="wf-card-title">Current Email Being Processed</h3>
+                <div class="email-process-card">
+                    <div class="meta-row">
+                        <span class="meta-label">Subject:</span>
+                        <span class="meta-value" id="curr-subject">-</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Sender:</span>
+                        <span class="meta-value" id="curr-sender">-</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Status:</span>
+                        <span class="status-badge" id="curr-status">Idle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Result Card -->
+            <div class="card wf-card">
+                <h3 class="wf-card-title">Final Result Card</h3>
+                <div class="result-process-card">
+                    <div class="meta-row">
+                        <span class="meta-label">Intent:</span>
+                        <span class="meta-value" id="res-intent">-</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Priority:</span>
+                        <span class="meta-value" id="res-priority">-</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">Reply Draft:</span>
+                        <div class="reply-box" id="res-reply">Waiting for agent...</div>
+                    </div>
+                    <div class="meta-row" style="margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+                        <span class="meta-label">Action:</span>
+                        <span class="status-badge" id="res-action">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="app.js?v=20260621-5"></script>
+</body>
+
+</html>

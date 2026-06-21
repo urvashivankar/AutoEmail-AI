@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Queue | AutoEmail AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <a href="landing.html" class="brand" style="text-decoration: none; color: inherit;"><span class="brand-dot"></span>AutoEmail AI</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-menu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </button>
+    <ul id="nav-menu">
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="inbox.html">Inbox</a></li>
+        <li><a href="queue.html" class="active">Approval Queue</a></li>
+        <li><a href="workflow.html">Agent Workflow</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1>Approval Queue</h1>
+            <div class="page-subtitle">Emails awaiting your review and sign-off</div>
+        </div>
+        <span class="badge badge-pending" id="queue-count">Loading...</span>
+    </div>
+
+    <div id="queue-list">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+    </div>
+</div>
+
+<script src="app.js?v=20260621-4"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', fetchQueue);
+</script>
+</body>
+</html>
