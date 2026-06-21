@@ -1,8 +1,8 @@
-# AutoEmail AI 🚀
+# AutoEmail AI 
 
 An Autonomous Email Intelligence Agent platform built to automate inbox management. AutoEmail AI uses a powerful pipeline of intelligent agents to read, classify, prioritize, and reply to your emails—saving you hours of manual work while keeping you in full control.
 
-## ✨ Features
+## Features
 
 - **Email Reader Agent:** Seamlessly connects to your inbox and fetches new emails in real-time.
 - **Intent Classification:** Uses Natural Language Processing (NLP) to detect the exact intent of the sender (e.g., Support, Meeting, Sales).
@@ -11,7 +11,7 @@ An Autonomous Email Intelligence Agent platform built to automate inbox manageme
 - **Approval Workflow:** A safe "Human-in-the-loop" queue where you can review, approve, or reject AI-generated replies with one click.
 - **Modern SaaS Dashboard:** A sleek, glassmorphism-styled dashboard (inspired by Linear and Stripe) to monitor your stats, view processing pipelines, and manage the approval queue.
 
-## 🧠 The Agent Workflow Pipeline
+## The Agent Workflow Pipeline
 
 AutoEmail AI operates on a fully transparent, 6-step pipeline:
 
@@ -22,7 +22,7 @@ AutoEmail AI operates on a fully transparent, 6-step pipeline:
 5. **Human Approval:** Queues the email for your review on the dashboard.
 6. **Send:** Dispatches the approved reply and verifies delivery in your Sent folder.
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Autonomous Email Intelligence Agent/
@@ -46,7 +46,7 @@ Autonomous Email Intelligence Agent/
 └── README.md                 # Project documentation
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Python 3.9+
